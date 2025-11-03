@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+
+<script type="module" src="/electroplate.mjs"></script>
+
+<template id="click-me">
+    <script type="module">
+        this.addEventListener(
+            "click",
+            () => {
+                this.innerText =
+                    "I've been clicked " +
+                    (this.dataset.value =
+                        Number(this.dataset.value) +
+                        ("reverse" in this.dataset ? -1 : 1)) +
+                    " times!";
+            },
+            { passive: true }
+        );
+    </script>
+    <style>
+        div {
+            color: blue;
+        }
+    </style>
+    <div>Click me!</div>
+</template>
+
+<div>this is a <code>div</code> outside the shadow DOM</div>
+
+<click-me data-value="32"></click-me>
