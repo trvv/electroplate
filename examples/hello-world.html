@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+
+<script type="module">
+    import { Electroplate } from "/electroplate.js";
+
+    const templates = document.querySelectorAll("template[title]");
+    for (const template of templates) {
+        Electroplate(template);
+    }
+</script>
+
+<template title="hello-name">
+    <div>Hello, <slot>placeholder</slot>!</div>
+</template>
+
+<template title="hello-world">
+    <hello-name>World</hello-name>
+</template>
+
+<hello-world></hello-world>
+<hello-name>User</hello-name>

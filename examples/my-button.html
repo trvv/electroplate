@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+
+<script type="module">
+    import { Electroplate } from "/electroplate.js";
+
+    const templates = document.querySelectorAll("template[title]");
+    for (const template of templates) {
+        Electroplate(template);
+    }
+</script>
+
+<template title="my-button" extends="button"> This is my button! </template>
+
+<button is="my-button"></button>
